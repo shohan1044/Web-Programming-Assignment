@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Browse events and manage your registrations." />
+    <title>Events | Gather</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Gather home">Gather<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#events">Explore events</a>
+        <a class="nav-button" href="#sign-in">Sign in</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Make room for something good</p>
+        <h1 id="hero-title">Find your next<br /><span>great experience.</span></h1>
+        <p class="hero-copy">Discover local gatherings, learn something new, and meet people who share your interests.</p>
+        <a class="primary-button" href="#events">Browse upcoming events <span aria-hidden="true">↓</span></a>
+        <div class="hero-stamp" aria-hidden="true"><span>YOUR<br />PEOPLE<br />ARE HERE</span></div>
+      </section>
+
+      <section class="events-section" id="events" aria-labelledby="events-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A good place to start</p>
+            <h2 id="events-title">Upcoming events</h2>
+          </div>
+          <p class="section-note">Fresh plans, right around the corner.</p>
+        </div>
+        <div class="empty-state" id="event-list" aria-live="polite">
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <h3>Events will appear here</h3>
+          <p>We’re getting the calendar ready. Check back soon for something worth showing up for.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="/">Gather<span>.</span></a>
+      <p>Good things happen when we get together.</p>
+    </footer>
+  </body>
+</html>

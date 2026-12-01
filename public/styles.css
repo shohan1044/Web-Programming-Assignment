@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --ink: #25281f;
+  --muted: #686b60;
+  --paper: #f8f7f2;
+  --green: #315c45;
+  --lime: #d8e884;
+  --line: #e5e4dc;
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+a { color: inherit; text-decoration: none; }
+.site-header { height: 82px; padding: 0 8%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.08em; }
+.brand span { color: #e47756; }
+nav { display: flex; align-items: center; gap: 2rem; font-size: 0.9rem; font-weight: 600; }
+.nav-link { color: var(--muted); }
+.nav-button { padding: 0.72rem 1.15rem; border: 1px solid var(--ink); border-radius: 999px; }
+.hero { position: relative; overflow: hidden; min-height: 520px; padding: 100px 12% 95px; background: var(--green); color: #fffdf4; }
+.eyebrow { margin: 0 0 1rem; color: #b7d28f; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { max-width: 720px; margin-bottom: 1.2rem; font-family: "Playfair Display", Georgia, serif; font-size: clamp(3.5rem, 7vw, 6rem); font-weight: 500; letter-spacing: -0.06em; line-height: 0.99; }
+h1 span { color: var(--lime); }
+.hero-copy { max-width: 440px; margin-bottom: 2rem; color: #e2e7d9; font-size: 1.02rem; line-height: 1.7; }
+.primary-button { display: inline-flex; align-items: center; gap: 1.2rem; padding: 0.95rem 1.25rem; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 0.9rem; font-weight: 700; }
+.hero-stamp { position: absolute; right: 13%; top: 29%; width: 150px; height: 150px; display: grid; place-items: center; border: 1px solid #a7c681; border-radius: 50%; color: #d8e884; text-align: center; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.16em; line-height: 1.5; transform: rotate(12deg); }
+.events-section { padding: 92px 12% 110px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.4rem; }
+.events-section .eyebrow { color: #6b8c54; }
+h2 { margin-bottom: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.25rem); font-weight: 500; letter-spacing: -0.045em; }
+.section-note { margin-bottom: 0.35rem; color: var(--muted); font-size: 0.9rem; }
+.empty-state { min-height: 220px; padding: 2.5rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px dashed #c9cbbd; border-radius: 18px; text-align: center; }
+.empty-icon { margin-bottom: 0.8rem; color: #78965d; font-size: 1.8rem; }
+.empty-state h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+.empty-state p { max-width: 390px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+footer { min-height: 90px; padding: 1rem 8%; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
+footer p { margin: 0; color: var(--muted); font-size: 0.83rem; }
+
+@media (max-width: 680px) {
+  .site-header { height: 70px; padding: 0 6%; }
+  nav { gap: 1rem; font-size: 0.8rem; }
+  .hero { min-height: 510px; padding: 92px 8% 70px; }
+  .hero-stamp { right: 8%; top: auto; bottom: 2rem; width: 100px; height: 100px; font-size: 0.52rem; }
+  .events-section { padding: 68px 8% 80px; }
+  .section-heading { align-items: start; flex-direction: column; gap: 0.8rem; }
+  footer { padding: 1.2rem 6%; }
+}
