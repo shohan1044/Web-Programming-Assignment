@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Create an account or sign in to Gather." />
+    <title>Your account | Gather</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body class="account-page">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Gather home">Gather<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="/">Back to events</a>
+      </nav>
+    </header>
+
+    <main class="account-main">
+      <section class="account-card" aria-labelledby="account-title">
+        <p class="eyebrow">Welcome to Gather</p>
+        <h1 id="account-title">Your next good thing starts here.</h1>
+
+        <div class="account-status" id="account-status" hidden aria-live="polite">
+          <p id="signed-in-message"></p>
+          <button class="secondary-button" id="logout-button" type="button">Sign out</button>
+        </div>
+
+        <div id="account-forms">
+          <div class="account-tabs" role="tablist" aria-label="Account options">
+            <button class="account-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Sign in</button>
+            <button class="account-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel">Create account</button>
+          </div>
+
+          <section class="account-panel" id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+            <form id="login-form">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required />
+
+              <button class="primary-button form-submit" type="submit">Sign in</button>
+              <p class="form-message" id="login-message" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="account-panel" id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
+            <form id="register-form">
+              <label for="register-name">Name</label>
+              <input id="register-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required />
+
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+
+              <label for="register-password">Password <span class="field-hint">At least 8 characters</span></label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
+
+              <button class="primary-button form-submit" type="submit">Create account</button>
+              <p class="form-message" id="register-message" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="/">Gather<span>.</span></a>
+      <p>Good things happen when we get together.</p>
+    </footer>
+  </body>
+</html>
