@@ -42,9 +42,12 @@ function saveSession(request) {
 }
 
 router.post("/register", registerLimiter, async (request, response, next) => {
-  const name = typeof request.body.name === "string" ? request.body.name.trim() : "";
-  const email = cleanEmail(request.body.email);
-  const password = typeof request.body.password === "string" ? request.body.password : "";
+  const body = request.body && typeof request.body === "object" && !Array.isArray(request.body)
+    ? request.body
+    : {};
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const email = cleanEmail(body.email);
+  const password = typeof body.password === "string" ? body.password : "";
 
   if (name.length < 2 || name.length > 80) {
     return response.status(400).json({ error: "Name must be between 2 and 80 characters." });
@@ -75,8 +78,11 @@ router.post("/register", registerLimiter, async (request, response, next) => {
 });
 
 router.post("/login", loginLimiter, async (request, response, next) => {
-  const email = cleanEmail(request.body.email);
-  const password = typeof request.body.password === "string" ? request.body.password : "";
+  const body = request.body && typeof request.body === "object" && !Array.isArray(request.body)
+    ? request.body
+    : {};
+  const email = cleanEmail(body.email);
+  const password = typeof body.password === "string" ? body.password : "";
 
   if (!validEmail(email) || password.length === 0 || password.length > 128) {
     return response.status(400).json({ error: "Enter a valid email and password." });

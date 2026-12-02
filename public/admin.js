@@ -23,11 +23,22 @@ function formatEventDate(value) {
 }
 
 async function apiRequest(url, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
+  const headers = { ...options.headers };
+
+  if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
+    const tokenResponse = await fetch("/api/csrf-token");
+    const tokenResult = await tokenResponse.json();
+    if (!tokenResponse.ok) throw new Error(tokenResult.error || "Could not get a security token.");
+    headers["X-CSRF-Token"] = tokenResult.csrfToken;
+  }
+
   const response = await fetch(url, {
     ...options,
+    method,
     headers: {
       ...(options.body ? { "Content-Type": "application/json" } : {}),
-      ...options.headers,
+      ...headers,
     },
   });
   const result = await response.json();

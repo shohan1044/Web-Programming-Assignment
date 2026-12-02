@@ -5,6 +5,13 @@ const registerForm = document.querySelector("#register-form");
 const loginTab = document.querySelector("#login-tab");
 const registerTab = document.querySelector("#register-tab");
 
+async function getCsrfToken() {
+  const response = await fetch("/api/csrf-token");
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Could not get a security token.");
+  return result.csrfToken;
+}
+
 function showAccountTab(tabName) {
   if (!loginTab || !registerTab) return;
 
@@ -22,9 +29,10 @@ async function submitAccountForm(form, endpoint, messageElement) {
   messageElement.textContent = "";
 
   try {
+    const csrfToken = await getCsrfToken();
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
       body: JSON.stringify(formData),
     });
     const result = await response.json();
@@ -100,7 +108,11 @@ async function refreshAccountStatus() {
 const logoutButton = document.querySelector("#logout-button");
 if (logoutButton) {
   logoutButton.addEventListener("click", async () => {
-    const response = await fetch("/api/auth/logout", { method: "POST" });
+    const csrfToken = await getCsrfToken();
+    const response = await fetch("/api/auth/logout", {
+      method: "POST",
+      headers: { "X-CSRF-Token": csrfToken },
+    });
     if (response.ok) window.location.reload();
   });
 }
@@ -165,8 +177,10 @@ async function changeRegistration(event, isRegistered, button) {
   button.disabled = true;
 
   try {
+    const csrfToken = await getCsrfToken();
     const response = await fetch(`/api/registrations/${event.id}`, {
       method: isRegistered ? "DELETE" : "POST",
+      headers: { "X-CSRF-Token": csrfToken },
     });
     const result = await response.json();
 

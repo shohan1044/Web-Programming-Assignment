@@ -15,6 +15,7 @@ A Node.js, Express, and MongoDB application for the Web Programming assignment.
 - The admin role is granted through a local command-line script, never through public registration.
 - Signed-in users can register for upcoming events, cancel their own registrations, and view only their own registration list.
 - Seat availability is checked and updated atomically; duplicate registrations are blocked by a unique user/event index.
+- Unsafe API requests require a session-bound CSRF token; Helmet adds security headers and a content security policy.
 
 ## Local setup
 
@@ -36,3 +37,13 @@ Never commit `.env` or put database credentials in source files.
 During local development, a temporary session secret is generated if `SESSION_SECRET` still has the example value. This signs users out when the server restarts. Set a private, random value in `.env` for stable local sessions; production requires a private value.
 
 The next implementation steps are security review, deployment, and the assignment report.
+
+## Security notes for the assignment report
+
+| Threat | Where it could occur | Prevention in this project |
+| --- | --- | --- |
+| Cross-site scripting (XSS) | Event titles and descriptions displayed on the homepage and admin page | Browser code inserts database text with `textContent`; Helmet's content security policy limits scripts to the app's own origin. |
+| NoSQL injection | Email and event form values used in MongoDB queries or updates | Routes accept expected primitive strings/numbers, normalize and validate them, and build query filters from fixed field names. |
+| Broken access control | Admin event routes and a user's registration list | Event changes require an authenticated admin role; registration queries filter by the signed-in user's session ID. |
+| Weak authentication | Password storage and login sessions | Passwords are hashed with bcrypt; sessions are stored in MongoDB, regenerated at login, rate-limited, and expire after two hours. |
+| Cross-site request forgery (CSRF) | State-changing API routes | POST, PUT, and DELETE requests require a session-bound CSRF token in the `X-CSRF-Token` header. |
