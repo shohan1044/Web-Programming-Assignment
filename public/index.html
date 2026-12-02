@@ -15,6 +15,7 @@
         <a class="nav-link" href="#events">Explore events</a>
         <a class="nav-link" href="/account.html#register">Create account</a>
         <a class="nav-button" href="/account.html#login">Sign in</a>
+        <a class="nav-link" id="admin-nav-link" href="/admin.html" hidden>Manage events</a>
       </nav>
     </header>
 
@@ -27,6 +28,17 @@
         <div class="hero-stamp" aria-hidden="true"><span>YOUR<br />PEOPLE<br />ARE HERE</span></div>
       </section>
 
+      <section class="registrations-section" id="my-registrations" aria-labelledby="my-registrations-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Your plans</p>
+            <h2 id="my-registrations-title">My registrations</h2>
+          </div>
+        </div>
+        <p class="registration-feedback" id="registration-feedback" aria-live="polite"></p>
+        <div class="registration-grid" id="registration-list"></div>
+      </section>
+
       <section class="events-section" id="events" aria-labelledby="events-title">
         <div class="section-heading">
           <div>
@@ -35,6 +47,7 @@
           </div>
           <p class="section-note">Fresh plans, right around the corner.</p>
         </div>
+        <p class="registration-feedback" id="event-feedback" aria-live="polite"></p>
         <div class="empty-state" id="event-list" aria-live="polite">
           <span class="empty-icon" aria-hidden="true">✳</span>
           <h3>Events will appear here</h3>

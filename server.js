@@ -7,6 +7,8 @@ const path = require("node:path");
 const { MongoStore } = require("connect-mongo");
 const connectDatabase = require("./config/database");
 const authRouter = require("./routes/auth");
+const eventRouter = require("./routes/events");
+const registrationRouter = require("./routes/registrations");
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -54,6 +56,8 @@ app.use(
 );
 
 app.use("/api/auth", authRouter);
+app.use("/api/events", eventRouter);
+app.use("/api/registrations", registrationRouter);
 
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok", service: "event-registration-system" });

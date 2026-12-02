@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Manage Gather events." />
+    <title>Manage events | Gather</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Gather home">Gather<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="/">View events</a>
+        <a class="nav-button" href="/account.html">Account</a>
+      </nav>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-heading">
+        <p class="eyebrow">Admin workspace</p>
+        <h1>Manage events</h1>
+        <p>Create an event, update its details, or remove it when it has no registrations.</p>
+      </section>
+
+      <section class="admin-access" id="admin-access" aria-live="polite">
+        Checking your account…
+      </section>
+
+      <div id="admin-tools" hidden>
+        <section class="admin-form-card" aria-labelledby="event-form-title">
+          <div class="section-heading admin-form-heading">
+            <div>
+              <p class="eyebrow">Event details</p>
+              <h2 id="event-form-title">Add an event</h2>
+            </div>
+            <button class="text-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
+          </div>
+
+          <form id="event-form">
+            <div class="form-grid">
+              <div class="field-group field-wide">
+                <label for="event-title">Title</label>
+                <input id="event-title" name="title" type="text" minlength="3" maxlength="120" required />
+              </div>
+              <div class="field-group field-wide">
+                <label for="event-description">Description <span class="field-hint">Optional</span></label>
+                <textarea id="event-description" name="description" rows="3" maxlength="2000"></textarea>
+              </div>
+              <div class="field-group">
+                <label for="event-date">Date and time</label>
+                <input id="event-date" name="date" type="datetime-local" required />
+              </div>
+              <div class="field-group">
+                <label for="event-venue">Venue</label>
+                <input id="event-venue" name="venue" type="text" minlength="2" maxlength="160" required />
+              </div>
+              <div class="field-group">
+                <label for="event-seat-limit">Seat limit</label>
+                <input id="event-seat-limit" name="seatLimit" type="number" min="1" step="1" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="primary-button form-submit" id="save-event" type="submit">Create event</button>
+              <p class="form-message" id="event-form-message" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-events" aria-labelledby="admin-events-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Your calendar</p>
+              <h2 id="admin-events-title">All events</h2>
+            </div>
+          </div>
+          <div class="admin-event-list" id="admin-event-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <a class="brand" href="/">Gather<span>.</span></a>
+      <p>Good things happen when we get together.</p>
+    </footer>
+  </body>
+</html>
