@@ -101,7 +101,6 @@ async function refreshAccountStatus() {
     formsPanel.hidden = true;
     document.querySelector("#signed-in-message").textContent = `Signed in as ${user.name} (${user.email})`;
   } catch {
-    // Leave the forms available when the account status request cannot reach the server.
   }
 }
 
@@ -311,7 +310,6 @@ async function updateAdminNavigation() {
     const { user } = await response.json();
     adminLink.hidden = user.role !== "admin";
   } catch {
-    // Keep the admin link hidden when account status cannot be checked.
   }
 }
 
